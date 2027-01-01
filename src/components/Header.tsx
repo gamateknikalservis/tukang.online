@@ -73,14 +73,14 @@ export default function Header({
             Proyek
           </a>
           <a
-            href="#tentang"
+            href="#daftar-tukang"
             onClick={(e) => {
               e.preventDefault();
-              handleNavJump('tentang');
+              handleNavJump('daftar-tukang');
             }}
             className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-white"
           >
-            Tentang
+            Daftar Tukang
           </a>
           <button
             type="button"
@@ -118,7 +118,8 @@ export default function Header({
           {[
             { label: 'Layanan', id: 'layanan' },
             { label: 'Kalkulator & Pemesanan', id: 'kalkulator' },
-            { label: 'Proyek & Pengalaman', id: 'proyek' },
+            { label: 'Proyek', id: 'proyek' },
+            { label: 'Daftar Mitra Tukang', id: 'daftar-tukang' },
             { label: 'Tentang & Legalitas', id: 'tentang' },
           ].map((item) => (
             <button

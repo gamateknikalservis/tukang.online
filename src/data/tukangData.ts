@@ -100,6 +100,59 @@ export interface SavedOrder {
   status: 'Menunggu Konfirmasi' | 'Survei Lokasi' | 'Pengerjaan' | 'Selesai';
 }
 
+export interface PartnerSpecialty {
+  id: string;
+  label: string;
+  examples: string;
+}
+
+export interface PartnerRegistrationRecord {
+  id: string;
+  createdAt: string;
+  fullName: string;
+  phone: string;
+  domicile: string;
+  specialties: string[];
+  experience: string;
+  workScheme: 'Harian' | 'Borongan' | 'Harian & Borongan';
+  toolStatus: string;
+  expectedDailyRate: string;
+  portfolioNote: string;
+}
+
+export const PARTNER_SPECIALTIES: PartnerSpecialty[] = [
+  {
+    id: 'civil',
+    label: 'Tukang Bangunan Civil',
+    examples: 'Pondasi, struktur beton, bata, plester, aci, keramik, atap.',
+  },
+  {
+    id: 'kayu',
+    label: 'Tukang Kayu',
+    examples: 'Kusen, pintu, jendela, rangka kayu, bekisting, furniture kayu.',
+  },
+  {
+    id: 'interior',
+    label: 'Tukang Interior',
+    examples: 'Plafon gypsum, partisi, kitchen set, wallpaper, lantai vinyl, cat rapi.',
+  },
+  {
+    id: 'las',
+    label: 'Tukang Las',
+    examples: 'Pagar, kanopi, railing, rangka baja ringan/WF, tangki, pipa besi.',
+  },
+  {
+    id: 'taman',
+    label: 'Tukang Taman',
+    examples: 'Landscaping, rumput, tanaman hias, paving, saluran air taman, kolam.',
+  },
+  {
+    id: 'aluminium',
+    label: 'Tukang Aluminium',
+    examples: 'Kusen, pintu kaca, jendela sliding, partisi aluminium, ACP.',
+  },
+];
+
 export const COMPANY_INFO = {
   brandName: 'tukang.online',
   legalName: 'PT. Gama Teknikal Servis',

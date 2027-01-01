@@ -21,15 +21,23 @@ export default function Footer() {
               Platform pemesanan tukang harian, borongan transparan, renovasi bangunan, dan perbaikan peralatan teknis berbasis anggaran customer. Dikelola resmi oleh{' '}
               <span className="text-white font-semibold">{COMPANY_INFO.legalName}</span>.
             </p>
-            <a
-              href="https://wa.me/6281381189329"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors shadow-sm"
-            >
-              <WhatsAppIcon className="w-5 h-5 shrink-0" />
-              Hubungi WhatsApp ({COMPANY_INFO.phonePrimary})
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="https://wa.me/6281381189329"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-lg transition-colors shadow-sm"
+              >
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                Hubungi WhatsApp ({COMPANY_INFO.phonePrimary})
+              </a>
+              <a
+                href="#daftar-tukang"
+                className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white border border-orange-300/60 hover:bg-[#9A3412] rounded-lg transition-colors"
+              >
+                Daftar Jadi Mitra Tukang
+              </a>
+            </div>
           </div>
 
           {/* Office & Workshop */}

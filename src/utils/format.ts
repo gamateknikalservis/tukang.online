@@ -1,4 +1,4 @@
-import { COMPANY_INFO, SavedOrder } from '../data/tukangData';
+import { COMPANY_INFO, PartnerRegistrationRecord, SavedOrder } from '../data/tukangData';
 
 export function formatRupiah(amount: number): string {
   const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
@@ -29,6 +29,12 @@ export function generateOrderId(): string {
   return `TO-${year}-${suffix}`;
 }
 
+export function generatePartnerId(): string {
+  const year = new Date().getFullYear();
+  const suffix = Math.floor(1000 + Math.random() * 9000);
+  return `MT-${year}-${suffix}`;
+}
+
 export function buildWhatsAppOrderUrl(order: SavedOrder): string {
   const lines = [
     `Halo *tukang.online (${COMPANY_INFO.legalName})*,`,
@@ -53,6 +59,31 @@ export function buildWhatsAppOrderUrl(order: SavedOrder): string {
   }
 
   lines.push(``, `Mohon konfirmasi ketersediaan tim dan jadwal survei/pengerjaan. Terima kasih.`);
+
+  return `https://wa.me/${COMPANY_INFO.phonePrimaryDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export function buildWhatsAppPartnerUrl(partner: PartnerRegistrationRecord): string {
+  const lines = [
+    `Halo *tukang.online (${COMPANY_INFO.legalName})*,`,
+    `Saya ingin mendaftar sebagai *Mitra Tukang*. Berikut data pendaftaran saya:`,
+    ``,
+    `Kode Daftar: *${partner.id}*`,
+    `Nama Lengkap: *${partner.fullName}*`,
+    `No. WhatsApp: ${partner.phone}`,
+    `Domisili / Area Kerja: ${partner.domicile}`,
+    `Keahlian: *${partner.specialties.join(', ')}*`,
+    `Pengalaman: ${partner.experience}`,
+    `Skema Kerja: ${partner.workScheme}`,
+    `Peralatan Kerja: ${partner.toolStatus}`,
+    `Ekspektasi Upah Harian: ${partner.expectedDailyRate || 'Mengikuti standar tukang.online'}`,
+  ];
+
+  if (partner.portfolioNote.trim()) {
+    lines.push(`Pengalaman / Proyek Terakhir: ${partner.portfolioNote.trim()}`);
+  }
+
+  lines.push(``, `Saya siap mengikuti standar kerja 3 ON - 2 NO. Mohon info tahap seleksi selanjutnya. Terima kasih.`);
 
   return `https://wa.me/${COMPANY_INFO.phonePrimaryDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

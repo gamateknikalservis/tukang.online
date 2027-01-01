@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection';
 import BookingPlanner from './components/BookingPlanner';
 import ServiceCatalog from './components/ServiceCatalog';
 import CompanyProof from './components/CompanyProof';
+import PartnerRegistration from './components/PartnerRegistration';
 import OrderTrackerModal from './components/OrderTrackerModal';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
@@ -90,6 +91,8 @@ export default function App() {
         <ServiceCatalog onSelectService={handleSelectService} />
 
         <CompanyProof />
+
+        <PartnerRegistration />
       </main>
 
       <Footer />
