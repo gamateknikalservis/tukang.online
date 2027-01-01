@@ -1,4 +1,9 @@
-import { COMPANY_INFO, PartnerRegistrationRecord, SavedOrder } from '../data/tukangData';
+import {
+  COMPANY_INFO,
+  CustomerInquiryRecord,
+  PartnerRegistrationRecord,
+  SavedOrder,
+} from '../data/tukangData';
 
 export function formatRupiah(amount: number): string {
   const safe = Number.isFinite(amount) ? Math.round(amount) : 0;
@@ -33,6 +38,12 @@ export function generatePartnerId(): string {
   const year = new Date().getFullYear();
   const suffix = Math.floor(1000 + Math.random() * 9000);
   return `MT-${year}-${suffix}`;
+}
+
+export function generateInquiryId(): string {
+  const year = new Date().getFullYear();
+  const suffix = Math.floor(1000 + Math.random() * 9000);
+  return `KM-${year}-${suffix}`;
 }
 
 export function buildWhatsAppOrderUrl(order: SavedOrder): string {
@@ -84,6 +95,61 @@ export function buildWhatsAppPartnerUrl(partner: PartnerRegistrationRecord): str
   }
 
   lines.push(``, `Saya siap mengikuti standar kerja 3 ON - 2 NO. Mohon info tahap seleksi selanjutnya. Terima kasih.`);
+
+  return `https://wa.me/${COMPANY_INFO.phonePrimaryDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+export function buildWhatsAppInquiryUrl(inquiry: CustomerInquiryRecord): string {
+  const typeLabel =
+    inquiry.type === 'material'
+      ? 'Permintaan Material Bangunan'
+      : inquiry.type === 'renovasi'
+      ? 'Renovasi Rumah / Bangunan'
+      : 'Bangun Rumah / Bangunan dari Nol';
+
+  const lines = [
+    `Halo *tukang.online (${COMPANY_INFO.legalName})*,`,
+    `Saya ingin berkonsultasi mengenai *${typeLabel}*:`,
+    ``,
+    `Kode Permintaan: *${inquiry.id}*`,
+    `Nama: *${inquiry.customerName}*`,
+    `No. WhatsApp: ${inquiry.phone}`,
+    `Lokasi: ${inquiry.location}`,
+    `Perkiraan Anggaran: ${inquiry.budgetRange || 'Mohon dibantu estimasi'}`,
+    `Target Waktu: ${inquiry.targetTimeline || 'Fleksibel / diskusi'}`,
+  ];
+
+  if (inquiry.type === 'material') {
+    if (inquiry.selectedMaterials.length > 0) {
+      lines.push(`Kategori Material: ${inquiry.selectedMaterials.join(', ')}`);
+    }
+    lines.push(`Pengiriman: ${inquiry.deliveryOption}`);
+  } else {
+    lines.push(`Jenis Bangunan: ${inquiry.buildingType}`);
+    if (inquiry.areaEstimate.trim()) {
+      lines.push(`Perkiraan Luas: ${inquiry.areaEstimate.trim()} m²`);
+    }
+    lines.push(`Jumlah Lantai: ${inquiry.floors}`);
+    lines.push(`Gaya / Konsep: ${inquiry.designStyle}`);
+  }
+
+  lines.push(
+    ``,
+    `*Gambaran / Keinginan / Daftar Kebutuhan:*`,
+    inquiry.visionDescription.trim()
+  );
+
+  if (inquiry.attachmentNames.length > 0) {
+    lines.push(
+      ``,
+      `Catatan lampiran (akan saya kirim menyusul di chat WA): ${inquiry.attachmentNames.join(', ')}`
+    );
+  }
+
+  lines.push(
+    ``,
+    `Mohon tindak lanjut harga / jadwal survei dan diskusi RAB. Terima kasih.`
+  );
 
   return `https://wa.me/${COMPANY_INFO.phonePrimaryDigits}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

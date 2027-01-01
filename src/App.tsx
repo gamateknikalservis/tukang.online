@@ -3,6 +3,7 @@ import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import BookingPlanner from './components/BookingPlanner';
 import ServiceCatalog from './components/ServiceCatalog';
+import CustomerInquiryForm from './components/CustomerInquiryForm';
 import CompanyProof from './components/CompanyProof';
 import PartnerRegistration from './components/PartnerRegistration';
 import OrderTrackerModal from './components/OrderTrackerModal';
@@ -89,6 +90,8 @@ export default function App() {
         />
 
         <ServiceCatalog onSelectService={handleSelectService} />
+
+        <CustomerInquiryForm />
 
         <CompanyProof />
 

@@ -153,6 +153,40 @@ export const PARTNER_SPECIALTIES: PartnerSpecialty[] = [
   },
 ];
 
+export type InquiryType = 'material' | 'renovasi' | 'bangun_baru';
+
+export interface CustomerInquiryRecord {
+  id: string;
+  createdAt: string;
+  type: InquiryType;
+  customerName: string;
+  phone: string;
+  location: string;
+  budgetRange: string;
+  buildingType: string;
+  areaEstimate: string;
+  floors: string;
+  designStyle: string;
+  selectedMaterials: string[];
+  deliveryOption: string;
+  targetTimeline: string;
+  visionDescription: string;
+  attachmentNames: string[];
+}
+
+export const MATERIAL_CATEGORIES: string[] = [
+  'Semen, Pasir & Batu',
+  'Besi Beton & Baja Ringan',
+  'Bata Merah / Hebel',
+  'Keramik & Granit',
+  'Atap, Genteng & Spandek',
+  'Cat, Plamir & Waterproofing',
+  'Pipa, Toren & Sanitair',
+  'Kabel, Lampu & Panel Listrik',
+  'Kayu, Triplek & Plafon Gypsum',
+  'Kusen Aluminium & Kaca',
+];
+
 export const COMPANY_INFO = {
   brandName: 'tukang.online',
   legalName: 'PT. Gama Teknikal Servis',

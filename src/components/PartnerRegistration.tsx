@@ -154,7 +154,7 @@ export default function PartnerRegistration() {
           <div className="lg:col-span-5 space-y-6">
             <div>
               <p className="text-xs font-bold text-[#9A3412] mb-2">
-                06. Pendaftaran Mitra Tukang
+                07. Pendaftaran Mitra Tukang
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Gabung bersama tim {COMPANY_INFO.brandName}

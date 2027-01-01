@@ -154,6 +154,19 @@ export default function ServiceCatalog({ onSelectService }: ServiceCatalogProps)
             ))}
           </div>
         )}
+
+        <div className="mt-10 pt-6 border-t border-orange-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-sm text-slate-700">
+            Mencari daftar material tertentu atau punya gambaran rumah / bangunan sendiri?
+          </p>
+          <a
+            href="#konsultasi-custom"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2410C] hover:text-[#9A3412] whitespace-nowrap shrink-0"
+          >
+            Isi Formulir Material, Renovasi &amp; Bangun Baru
+            <ArrowRight className="w-4 h-4" />
+          </a>
+        </div>
       </div>
     </section>
   );

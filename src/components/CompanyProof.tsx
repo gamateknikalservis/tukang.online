@@ -18,7 +18,7 @@ export default function CompanyProof() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-bold text-orange-100 mb-2">
-              03. Mengapa Lebih Transparan
+              04. Mengapa Lebih Transparan
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
               Dirancang untuk memperbaiki kekurangan pemesanan tukang konvensional
@@ -72,7 +72,7 @@ export default function CompanyProof() {
           <div className="mb-8">
             <div className="max-w-2xl">
               <p className="text-xs font-bold text-[#9A3412] mb-2">
-                04. Proyek Unggulan 2026
+                05. Proyek Unggulan 2026
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Pengalaman menangani hunian, gedung, hingga infrastruktur energi
@@ -227,7 +227,7 @@ export default function CompanyProof() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-bold text-[#9A3412] mb-2">
-              05. Legalitas, Tim &amp; Struktur Organisasi
+              06. Legalitas, Tim &amp; Struktur Organisasi
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
               Dijalankan oleh tim resmi {COMPANY_INFO.legalName}

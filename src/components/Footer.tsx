@@ -32,6 +32,12 @@ export default function Footer() {
                 Hubungi WhatsApp ({COMPANY_INFO.phonePrimary})
               </a>
               <a
+                href="#konsultasi-custom"
+                className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-[#0F172A] hover:bg-slate-800 rounded-lg transition-colors"
+              >
+                Cari Material / Bangun Baru
+              </a>
+              <a
                 href="#daftar-tukang"
                 className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white border border-orange-300/60 hover:bg-[#9A3412] rounded-lg transition-colors"
               >
