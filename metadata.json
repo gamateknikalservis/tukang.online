@@ -1,0 +1,6 @@
+{
+  "name": "tukang.online",
+  "description": "Platform pemesanan tukang harian & borongan transparan, perbaikan bangunan, peralatan teknis, dan renovasi sesuai anggaran customer oleh PT. Gama Teknikal Servis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
