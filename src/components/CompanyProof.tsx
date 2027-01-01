@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import { ExternalLink, MapPin } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -11,15 +10,6 @@ import {
 } from '../data/tukangData';
 
 export default function CompanyProof() {
-  const [projectFilter, setProjectFilter] = useState<'all' | 'ongoing' | 'completed'>('all');
-
-  const visibleProjects = useMemo(() => {
-    if (projectFilter === 'all') return PROJECT_EXPERIENCES;
-    return PROJECT_EXPERIENCES.filter((p) => p.status === projectFilter);
-  }, [projectFilter]);
-
-  const ongoingCount = PROJECT_EXPERIENCES.filter((p) => p.status === 'ongoing').length;
-  const completedCount = PROJECT_EXPERIENCES.filter((p) => p.status === 'completed').length;
 
   return (
     <>
@@ -79,10 +69,10 @@ export default function CompanyProof() {
         className="py-16 lg:py-20 bg-[#FFE8D6] border-b border-orange-200 scroll-mt-16"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div className="mb-8">
             <div className="max-w-2xl">
               <p className="text-xs font-bold text-[#9A3412] mb-2">
-                04. Rekam Jejak Proyek 2007–2026
+                04. Proyek Unggulan 2026
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Pengalaman menangani hunian, gedung, hingga infrastruktur energi
@@ -90,42 +80,6 @@ export default function CompanyProof() {
               <p className="mt-2 text-sm sm:text-base text-slate-700">
                 Data proyek nyata milik {COMPANY_INFO.legalName} dari sektor perumahan, konstruksi bangunan, kelistrikan, perpipaan, dan migas.
               </p>
-            </div>
-
-            <div className="inline-flex p-1 bg-orange-200/80 rounded-lg self-start shrink-0">
-              <button
-                type="button"
-                onClick={() => setProjectFilter('all')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  projectFilter === 'all'
-                    ? 'bg-[#C2410C] text-white shadow-sm'
-                    : 'text-[#7C2D12] hover:text-slate-900'
-                }`}
-              >
-                Semua ({PROJECT_EXPERIENCES.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setProjectFilter('ongoing')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  projectFilter === 'ongoing'
-                    ? 'bg-[#C2410C] text-white shadow-sm'
-                    : 'text-[#7C2D12] hover:text-slate-900'
-                }`}
-              >
-                Berjalan ({ongoingCount})
-              </button>
-              <button
-                type="button"
-                onClick={() => setProjectFilter('completed')}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                  projectFilter === 'completed'
-                    ? 'bg-[#C2410C] text-white shadow-sm'
-                    : 'text-[#7C2D12] hover:text-slate-900'
-                }`}
-              >
-                Selesai ({completedCount})
-              </button>
             </div>
           </div>
 
@@ -158,7 +112,7 @@ export default function CompanyProof() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-orange-100 text-sm">
-                  {visibleProjects.map((proj) => (
+                  {PROJECT_EXPERIENCES.map((proj) => (
                     <tr key={`${proj.project}-${proj.period}`} className="hover:bg-[#FFF7ED]">
                       <td className="py-3 px-4 font-medium text-slate-900">
                         {proj.project}
